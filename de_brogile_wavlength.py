@@ -39,8 +39,11 @@ def get_float_input(prompt):
 def calculate_single_option():
     """Handles standard single-value calculations."""
     element = input("Do you want to calculate velocity and wavelength for which element: ").strip().lower()
-    x= api.get_element_data(element)
-    if x is None:# ye error ko dekhna ek bar kyuki chatgpt ka tareka ka architecture sahi hai hum while ki jagaha if use kar rahe hai idhar par
+    element_info = api.get_element_data(element)
+    atomic_mass = element_info["atomic_mass"]
+    mass_kg = atom_mass_to_kg(atomic_mass)
+    symbol_fmt = element_info["symbol"]
+    if element_info is None:
         print("Provide a valid element symbol.")
         element= input("Do you want to calculate velocity and wavelength for which element:  ")
     
@@ -51,18 +54,14 @@ def calculate_single_option():
 
     if option == "wavelength":# update needed here check the code precisily
         element_info = api.get_element_data(element)
-        atomic_mass = element_info["atomic_mass"]
-        mass_kg = atom_mass_to_kg(atomic_mass)
-        symbol_fmt = element_info["symbol"]
         print(f"Loaded Element: {element_info['name']} ({symbol_fmt}) | Mass: {atomic_mass} u ({mass_kg:.5e} kg)")
-
-        
         v = get_float_input("Enter velocity of particle in m/s: ")
         wavelength = wavelength_calc(mass_kg, v)
         print(f"-> De Broglie wavelength of {symbol_fmt}: {wavelength:.5e} meters")
     elif option=="velocity":
         wavelength = get_float_input("Enter De Broglie wavelength in meters: ")
         velocity = velocity_calc(mass_kg, wavelength)
+        print(f"Loaded Element: {element_info['name']} ({symbol_fmt}) | Mass: {atomic_mass} u ({mass_kg:.5e} kg)") 
         print(f"-> Velocity of {symbol_fmt}: {velocity:.5e} m/s")
             
 

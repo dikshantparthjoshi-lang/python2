@@ -68,18 +68,18 @@ def calculate_single_option():
 def compare_values():
     
     """Handles optional side-by-side comparison with bar plots."""
-    print("\n--- Comparison Tool ---")
+    print("--- Comparison Tool ---")
     comp = input("What do you want to compare? (wavelength / velocity): ").strip().lower()
     while comp not in ["wavelength", "velocity"]:
         comp = input("Please select either 'wavelength' or 'velocity': ").strip().lower()
 
     if comp == "wavelength":
-        print("\nEntry 1:")
+        print("Entry 1:")
         m1 = get_float_input("Enter mass 1 (kg): ")
         v1 = get_float_input("Enter velocity 1 (m/s): ")
         wl1 = wavelength_calc(m1, v1)
 
-        print("\nEntry 2:")
+        print("Entry 2:")
         m2 = get_float_input("Enter mass 2 (kg): ")
         v2 = get_float_input("Enter velocity 2 (m/s): ")
         wl2 = wavelength_calc(m2, v2)
@@ -93,12 +93,12 @@ def compare_values():
         plt.show()
 
     elif comp == "velocity":
-        print("\nEntry 1:")
+        print("Entry 1:")
         m1 = get_float_input("Enter mass 1 (kg): ")
         wl1 = get_float_input("Enter wavelength 1 (metre): ")
         vel1 = velocity_calc(m1, wl1)
 
-        print("\nEntry 2:")
+        print("Entry 2:")
         m2 = get_float_input("Enter mass 2 (kg): ")
         wl2 = get_float_input("Enter wavelength 2 (m): ")
         vel2 = velocity_calc(m2, wl2)
@@ -126,11 +126,11 @@ def main():
             if l== "single":
                 api_limit_check()
             if l== "double":
-                k = input("What do you want to cṇalculate? (wavelength / velocity): ").strip().lower()
+                k = input("What do you want to calculate? (wavelength / velocity): ").strip().lower()
                 while k not in ["wavelength", "velocity"]:
                     print("Invalid choice. Please choose 'wavelength' or 'velocity'.")
                     k = input("What do you want to calculate? (wavelength / velocity): ").strip().lower()
-                if k=="wavlength":
+                if k=="wavelength":
                     m1 = get_float_input("Enter mass of particle in kg: ")
                     v1 = get_float_input("Enter velocity of particle in m/s: ")
                     wavelength1 = wavelength_calc(m1, v1)
@@ -183,44 +183,8 @@ def main():
                     if l=="single":
                         api_limit_check()
                     if l=="double":
-                        k = input("What do you want to calculate? (wavelength / velocity): ").strip().lower()
-                        while k not in ["wavelength", "velocity"]:
-                            print("Invalid choice. Please choose 'wavelength' or 'velocity'.")
-                            k = input("What do you want to calculate? (wavelength / velocity): ").strip().lower()
-                        if k=="wavlength":
-                            m1 = get_float_input("Enter mass of particle in kg: ")
-                            v1 = get_float_input("Enter velocity of particle in m/s: ")
-                            wavelength1 = wavelength_calc(m1, v1)
-                            print(f"-> De Broglie wavelength: {wavelength1:.5e} meters")
-                            m2 = get_float_input("Enter mass of particle in kg: ")
-                            v2 = get_float_input("Enter velocity of particle in m/s: ")
-                            wavelength2 = wavelength_calc(m2, v2)
-                            print(f"-> De Broglie wavelength: {wavelength2:.5e} meters")
-                            plt.figure(figsize=(7, 5))
-                            plt.bar(["Particle1","Particle2"],[wavelength1,wavelength2],color=["#1469C5", "#C10F0F"])
-                            plt.title("Wavelength Comparison")
-                            plt.ylabel("Wavelength (metre)")
-                            plt.grid(axis='y', linestyle='--', alpha=0.7)
-                            plt.show()
-                        if k=="velocity":
-                            m1 = get_float_input("Enter mass of particle in kg: ")
-                            wavelength1 = get_float_input("Enter De Broglie wavelength in meters: ")
-                            velocity1 = velocity_calc(m1, wavelength1)
-                            print(f"-> Velocity of particle: {velocity1:.5e} m/s")
-                            m2 = get_float_input("Enter mass of particle in kg: ")
-                            wavelength2 = get_float_input("Enter De Broglie wavelength in meters: ")
-                            velocity2 = velocity_calc(m2, wavelength2)
-                            print(f"-> Velocity of particle: {velocity2:.5e} m/s")
-                            plt.figure(figsize=(7, 5))
-                            plt.bar(["Particle 1", "Particle 2"], [velocity1, velocity2], color=["#1469C5", "#C10F0F"])
-                            plt.ylabel("Velocity (m/s)")
-                            plt.title("Velocity Comparison")
-                            plt.grid(axis='y', linestyle='--', alpha=0.7)
-                            plt.show()
+                        compare_values()
                     
-                
-               
-    
         again = input("\nRun another calculation? (yes/no): ").strip().lower()
         while again not in ["yes","no"]:
             again= input("Invalid Input. Either input yes or no:")
@@ -330,6 +294,4 @@ def compare_values_same_element():
         plt.title(f"Velocity Comparison for {element_info['name']}")
         plt.grid(axis='y', linestyle='--', alpha=0.7)
         plt.show()
-
-
 main()
